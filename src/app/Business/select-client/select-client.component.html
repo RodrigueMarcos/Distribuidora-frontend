@@ -1,0 +1,18 @@
+<div class="modal-header">
+      <h4 class="modal-title">Gestor de clientes</h4>
+    </div>
+    <div class="modal-body">
+      <label for="clienteSelect">Lista de clientes: </label>
+      <!-- (change)="0" para forzar la actualización en angular y funcione el selectedIndex-->
+        <select class="form-select" aria-label="Default select example" #clienteSelect (change)="0">
+        <option *ngFor="let c of clients; let i = index" [value]="i" [ngValue]="c">{{c.nombre}}, {{c.apellido}}, {{c.dni}}</option>
+      </select>
+    <br>
+      <div class="d-grid gap-2">
+          <button class="btn btn-primary ">Agregar NuevoCliente</button>
+        </div>
+    </div>
+    <div class="modal-footer">
+      <button type="button" class="btn btn-secondary" (click)="activeModal.dismiss('cancelar')">Cancelar</button>
+      <button type="button" class="btn btn-primary" [disabled]="clienteSelect.selectedIndex === -1" (click)="confirmar(clienteSelect.value)">Aceptar</button>
+    </div>

@@ -1,0 +1,66 @@
+<div class="container">
+    <form [formGroup]="modifiProductForm" (ngSubmit)="modifyProduct()">
+        <div class="mb-3">
+            <label for="nameProduct" class="form-label">Nombre</label>
+            <input type="text" class="form-control" id="nameProduct" formControlName="name">
+        </div>
+        <div class="mb-3">
+            <label for="createDate" class="form-label">Fecha de creación</label>
+            <input type="text" class="form-control" id="createDate" formControlName="creationDate">
+        </div>
+        <label for="categoryProduct" class="form-label">Categoría</label>
+        <div class="input-group mb-3" *ngIf="!templateCategory; else selectCategory">
+            <input type="text" class="form-control" id="categoryProduct" [value]="categorySelectedName" readonly>
+            <button type="button" class="btn btn-outline-secondary" (click)="modifiCategoryChange()">Modificar</button>
+        </div>
+        <ng-template #selectCategory>
+            <div class="input-group mb-3">
+                <select class="form-select" id="categoryProduct" formControlName="categoryId">
+                    <option *ngFor="let c of categories" [value]="c.idCategoria">{{ c.descripcion }}</option>
+                </select>
+                <button class="input-group-text btn btn-success" for="categoryProduct" (click)="confirmCategory()">Confirmar</button>
+            </div>
+        </ng-template>
+
+        <label for="brandProduct" class="form-label">Marca</label>
+        <div class="input-group mb-3" *ngIf="!templateBrand; else selectBrand">
+            <input type="text" class="form-control" id="brandProduct" [value]="brandSelectedName" readonly>
+            <button type="button" class="btn btn-outline-secondary" (click)="modifiBrandChange()">Modificar</button>
+        </div>
+        <ng-template #selectBrand>
+            <div class="input-group mb-3">
+                <select class="form-select" id="brandProduct" formControlName="brandId">
+                    <option *ngFor="let b of brands" [value]="b.idMarca">{{ b.descripcion }}</option>
+                </select>
+                <button class="input-group-text btn btn-success" for="brandProduct" (click)="confirmBrand()">Confirmar</button>
+            </div>
+        </ng-template>
+
+        <label class="mb-3" for="stock">Stock:</label>
+        <div class="mb-3 input-group" *ngIf="!templateStock; else enterStock">
+            <input type="number" class="form-control" id="stock" disabled [value]="modifiProductForm.value.stock">
+            <button type="button" class="input-group-text btn btn-success" (click)="addStock()" >Ingresar stock</button>
+        </div>
+
+        <ng-template #enterStock>
+            <div class="mb-3 input-group">
+                <input type="number" min="0" step="1" class="form-control" id="stock" placeholder="Ingresar stock" formControlName="stock">
+                <button type="button" class="input-group-text btn btn-success" (click)="confirmStock()">Confirmar</button>
+            </div>
+            <div *ngIf="modifiProductForm.get('stock')?.invalid && (modifiProductForm.get('stock')?.dirty || modifiProductForm.get('stock')?.touched)" class="text-danger">
+                <div *ngIf="modifiProductForm.get('stock')?.errors?.['required']">El stock es requerido.</div>
+                <div *ngIf="modifiProductForm.get('stock')?.errors?.['min']">El stock no puede ser negativo.</div>
+                <div *ngIf="modifiProductForm.get('stock')?.errors?.['pattern']">El stock debe ser un número entero.</div>
+            </div>
+        </ng-template>
+        
+        <label class="mb-3">Estado:</label>
+        <div class="form-check form-switch mb-3">
+            <input class="form-check-input" type="checkbox" id="checkActive" formControlName="active">
+            <label class="form-check-label" for="checkActive">Activo</label>
+        </div>
+        <button type="submit" class="btn btn-primary" [disabled]="modifiProductForm.invalid">Modificar</button>
+        
+    </form>
+
+</div>

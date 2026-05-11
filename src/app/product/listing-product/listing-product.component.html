@@ -1,0 +1,64 @@
+<div class="container">
+    <div *ngIf="isLoading" class="spinner-border text-center" role="status">
+        <span class="visually-hidden">Loading...</span>
+    </div>
+    <div *ngIf="!isLoading">
+        <h1>Listado de productos</h1>
+        <div class="mb-3">
+            <input type="text" class="form-control" placeholder="Buscar producto..." [(ngModel)]="searchText" (input)="onSearchChange()">
+        </div>
+        <table class="table table-success table-striped">
+            <thead>
+                <tr>
+                    <th>ID</th>
+                    <th>Nombre</th>
+                <th>Fecha de Creación</th>
+                
+                <th>Categoria</th>
+                
+                <th>Marca</th>
+                <th>Stock</th>
+                <th>Activo</th>
+                <th>Modificar</th>
+            </tr>
+        </thead>
+        <tbody>
+               
+           <tr *ngFor="let p of pagedProducts">
+                <td>{{ p.id }}</td>
+                <td>{{ p.nombre }}</td>
+                <td>{{ p.fechaCreacion | date:'dd-MM-yyyy hh:mm' }}</td>
+                
+                <td>{{ p.nombreCategoria }}</td>
+                
+                <td>{{ p.nombreMarca }}</td>
+                <td>{{ p.stock }}</td>
+                <td>{{ p.activo }}</td>
+                <td>
+                    <button class="btn btn-primary" [routerLink]="['/details-product', p.id]" >Modificar</button>
+                </td>
+           </tr>   
+        </tbody>
+    </table>
+</div>
+
+<nav aria-label="Page navigation" class="mt-3">
+  <ul class="pagination justify-content-center">
+    
+    <li class="page-item" [class.disabled]="currentPage === 1">
+      <a class="page-link" (click)="setPage(currentPage - 1)" style="cursor: pointer;">Anterior</a>
+    </li>
+
+    <li class="page-item" 
+        *ngFor="let p of [].constructor(totalPages); let i = index" 
+        [class.active]="currentPage === i + 1">
+      <a class="page-link" (click)="setPage(i + 1)" style="cursor: pointer;">{{ i + 1 }}</a>
+    </li>
+
+    <li class="page-item" [class.disabled]="currentPage === totalPages">
+      <a class="page-link" (click)="setPage(currentPage + 1)" style="cursor: pointer;">Siguiente</a>
+    </li>
+    
+  </ul>
+</nav>
+</div>

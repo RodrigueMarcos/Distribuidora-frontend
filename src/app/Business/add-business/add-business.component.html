@@ -1,0 +1,40 @@
+<div class="container">
+    <h1>Agregar Cliente</h1>
+    <form action="" [formGroup]="NewBusinessForm" (ngSubmit)="addBusiness()">
+        
+        <div class="input-group">
+            <span class="input-group-text">Cliente</span>
+            <input type="text" class="form-control" placeholder="Agregue el Cliente" formControlName="fullnameClient">
+            <button type="button" class="btn btn-primary" (click)="openModalSelectClient()">Seleccionar cliente</button>
+        </div>
+        <br>
+        <br>
+        <h1>Datos del Negocio</h1>
+
+        <label for="nameBusiness">Nombre del Negocio:</label>
+        <input type="text" id="nameBusiness" formControlName="businessName">
+        <br>
+        <label for="address">Dirección:</label>
+        <input type="text" id="address" formControlName="address">
+        <br>
+        <label for="number">Numeración:</label>
+        <input type="text" id="number" formControlName="number">
+        <br>
+        <label for="observations">Observaciones:</label>
+        <input type="text" id="observations" formControlName="observations">
+        <br>
+        <label for="phone">Teléfono:</label>
+        <input type="number" id="phone" formControlName="phone">
+        <br>
+       <div class="input-group mb-3">
+           <label class="input-group-text" for="inputGroupSelect02">Barrio: </label>
+            <input type="text" class="form-control" placeholder="Seleccione un barrio" formControlName="neighborhoodName" [value]="neighborhoodName" readonly>    
+            <button type="button" class="btn btn-primary" (click)="openModalSelectNeighborhood()">Seleccionar Barrio</button>    
+        </div>
+        <button type="submit" class="btn btn-success" [disabled]="NewBusinessForm.invalid">Agregar Negocio</button>
+    </form>
+
+
+
+</div>
+

@@ -1,0 +1,18 @@
+<div class="modal-header">
+      <h4 class="modal-title">Seleccionar Barrio</h4>
+    </div>
+    <div class="modal-body">
+      <!-- (change)="0" para forzar la actualización en angular y funcione el selectedIndex-->
+        <select class="form-select" size="3" aria-label="Default select example" #neighborhoodSelect (change)="0">
+
+        <option *ngFor="let n of Neighborhoods; let i = index" [value]="i" >{{n.nombre}}, {{n.localidadNombre}}</option>
+        <br>      
+      </select>
+      <div class="d-grid gap-2">
+            <button class="btn btn-primary ">Agregar Nuevo Barrio</button>
+      </div>
+    </div>
+    <div class="modal-footer">
+      <button type="button" class="btn btn-secondary" (click)="_activeModal.dismiss('cancelar')">Cancelar</button>
+      <button type="button" class="btn btn-primary" [disabled]="neighborhoodSelect.selectedIndex === -1" (click)="confirmarSeleccion(neighborhoodSelect.value)">Aceptar</button>
+    </div>
